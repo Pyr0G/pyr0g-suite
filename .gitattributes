@@ -1,0 +1,5 @@
+/Pyr0G[[:space:]]Suite/** export-ignore
+*.cs text eol=lf
+*.xaml text eol=lf
+*.json text eol=lf
+*.ico binary

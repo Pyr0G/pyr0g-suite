@@ -1,0 +1,19 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Hub.Core/Hub.Core.csproj" />
+    <Project Path="src/Hub.Desktop/Hub.Desktop.csproj" />
+    <Project Path="src/Hub.Install.Tests/Hub.Install.Tests.csproj" />
+    <Project Path="src/Hub.Install/Hub.Install.csproj" />
+    <Project Path="src/Hub.Windows/Hub.Windows.csproj" />
+  </Folder>
+  <Folder Name="/src/Hub.Windows/" />
+  <Folder Name="/src/Hub.Windows/tests/">
+    <Project Path="src/Hub.Windows/tests/Hub.Windows.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Hub.Tests/Hub.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/Hub.Catalog/Hub.Catalog.csproj" />
+  </Folder>
+</Solution>

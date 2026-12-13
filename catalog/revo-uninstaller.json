@@ -1,0 +1,36 @@
+{
+  "id": "revo-uninstaller",
+  "name": "Revo Uninstaller Free",
+  "category": "Config",
+  "description": "Uninstall applications and review leftover files.",
+  "website": "https://www.revouninstaller.com/start-freeware-download-portable/",
+  "format": "PortableZip",
+  "executables": [
+    "RevoUPort.exe",
+    "RevoUnin.exe"
+  ],
+  "registryNames": [
+    "Revo Uninstaller",
+    "Revo Uninstaller Free"
+  ],
+  "paths": [
+    "%ProgramFiles%\\VS Revo Group\\Revo Uninstaller\\RevoUnin.exe",
+    "%ProgramFiles(x86)%\\VS Revo Group\\Revo Uninstaller\\RevoUnin.exe"
+  ],
+  "winGetId": "RevoUninstaller.RevoUninstaller",
+  "useWinGet": false,
+  "feed": "revo-uninstaller",
+  "hosts": [
+    "revouninstaller.b-cdn.net"
+  ],
+  "publisher": "VS REVO GROUP OOD",
+  "releases": [
+    {
+      "version": "2.7.5",
+      "source": "Publisher",
+      "url": "https://revouninstaller.b-cdn.net/ruf275/RevoUninstaller_Portable.zip",
+      "sha256": "C9CBD929A20B4C324EF094D57295B5624C7C60EF928BE70F519DC20873CAC2C2",
+      "size": 13117536
+    }
+  ]
+}

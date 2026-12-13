@@ -1,0 +1,20 @@
+{
+  "id": "recuva",
+  "name": "Recuva",
+  "category": "Drive",
+  "description": "Recover deleted files from drives and memory cards.",
+  "website": "https://www.ccleaner.com/recuva",
+  "format": "Installer",
+  "executables": [
+    "recuva64.exe",
+    "recuva.exe"
+  ],
+  "registryNames": [
+    "Recuva"
+  ],
+  "paths": [
+    "%ProgramFiles%\\Recuva\\recuva64.exe",
+    "%ProgramFiles%\\Recuva\\recuva.exe"
+  ],
+  "winGetId": "Piriform.Recuva"
+}

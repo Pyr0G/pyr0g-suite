@@ -1,0 +1,91 @@
+name: Refresh signed catalog
+
+on:
+  schedule:
+    - cron: "27 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catalog-publish
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-2025
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+      - name: Validate definitions and provider fixtures
+        run: dotnet run --project tools/Hub.Catalog -c Release -- self-test catalog
+      - name: Fetch previous signed snapshot if published
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $uri = "$env:GITHUB_API_URL/repos/$env:GITHUB_REPOSITORY/releases/tags/catalog"
+          $response = Invoke-WebRequest -Uri $uri -Headers @{ Authorization = "Bearer $env:GH_TOKEN" } -SkipHttpErrorCheck
+          if ($response.StatusCode -eq 404) {
+            Write-Host "First publication, using bundled definitions."
+          } elseif ($response.StatusCode -eq 200) {
+            gh release download catalog --pattern catalog.json --output previous.json
+            if ($LASTEXITCODE -ne 0) { throw "Cannot fetch previous signed catalog." }
+          } else {
+            throw "Could not check previous release (HTTP $($response.StatusCode))."
+          }
+      - name: Resolve stable sources and verify packages
+        run: |
+          $prior = @()
+          if (Test-Path -LiteralPath previous.json) { $prior = @('previous.json') }
+          dotnet run --project tools/Hub.Catalog -c Release --no-build -- refresh catalog artifacts/candidate.json @prior
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: candidate
+          path: artifacts/candidate.json
+          if-no-files-found: error
+          retention-days: 2
+
+  sign:
+    needs: refresh
+    if: github.ref == 'refs/heads/main'
+    environment: catalog-signing
+    runs-on: windows-2025
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet build tools/Hub.Catalog -c Release
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: candidate
+          path: artifacts
+      - name: Validate candidate, sign and verify against embedded public key
+        env:
+          CATALOG_PRIVATE_KEY: ${{ secrets.CATALOG_PRIVATE_KEY }}
+        run: dotnet tools/Hub.Catalog/bin/Release/net10.0/Hub.Catalog.dll sign artifacts/candidate.json artifacts/catalog.json
+      - name: Publish only the signed JSON to the catalog prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $uri = "$env:GITHUB_API_URL/repos/$env:GITHUB_REPOSITORY/releases/tags/catalog"
+          $response = Invoke-WebRequest -Uri $uri -Headers @{ Authorization = "Bearer $env:GH_TOKEN" } -SkipHttpErrorCheck
+          if ($response.StatusCode -eq 404) {
+            gh release create catalog artifacts/catalog.json --target $env:GITHUB_SHA --prerelease --title "Utility catalog" --notes "Signed release metadata for the desktop app."
+          } elseif ($response.StatusCode -eq 200 -and ($response.Content | ConvertFrom-Json).prerelease) {
+            gh release upload catalog artifacts/catalog.json --clobber
+          } else {
+            throw "The catalog release could not be verified as a prerelease."
+          }

@@ -1,0 +1,20 @@
+{
+  "id": "treesize-free",
+  "name": "TreeSize Free",
+  "category": "Monitor",
+  "description": "Find which folders and files occupy the most disk space.",
+  "website": "https://www.jam-software.com/treesize_free",
+  "format": "Installer",
+  "executables": [
+    "TreeSizeFree.exe"
+  ],
+  "registryNames": [
+    "TreeSize Free",
+    "TreeSize Free V4.8.1"
+  ],
+  "paths": [
+    "%ProgramFiles%\\JAM Software\\TreeSize Free\\TreeSizeFree.exe",
+    "%ProgramFiles(x86)%\\JAM Software\\TreeSize Free\\TreeSizeFree.exe"
+  ],
+  "winGetId": "JAMSoftware.TreeSize.Free"
+}

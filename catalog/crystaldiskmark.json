@@ -1,0 +1,20 @@
+{
+  "id": "crystaldiskmark",
+  "name": "CrystalDiskMark",
+  "category": "Benchmark",
+  "description": "Benchmark sequential and random disk performance.",
+  "website": "https://crystalmark.info/en/software/crystaldiskmark/",
+  "format": "Installer",
+  "executables": [
+    "DiskMark64.exe",
+    "DiskMark32.exe"
+  ],
+  "registryNames": [
+    "CrystalDiskMark"
+  ],
+  "paths": [
+    "%ProgramFiles%\\CrystalDiskMark\\DiskMark64.exe",
+    "%ProgramFiles%\\CrystalDiskMark9\\DiskMark64.exe"
+  ],
+  "winGetId": "CrystalDewWorld.CrystalDiskMark"
+}

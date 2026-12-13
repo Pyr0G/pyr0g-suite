@@ -1,0 +1,30 @@
+{
+  "id": "rufus",
+  "name": "Rufus",
+  "category": "Drive",
+  "description": "Write bootable operating system images to USB drives.",
+  "website": "https://rufus.ie/",
+  "format": "PortableExe",
+  "executables": [
+    "rufusp.exe",
+    "rufus.exe"
+  ],
+  "registryNames": [
+    "Rufus"
+  ],
+  "winGetId": "Rufus.Rufus",
+  "feed": "github",
+  "hosts": [
+    "github.com",
+    "release-assets.githubusercontent.com"
+  ],
+  "releases": [
+    {
+      "version": "4.16",
+      "source": "GitHub",
+      "url": "https://github.com/pbatard/rufus/releases/download/v4.16/rufus-4.16p.exe",
+      "sha256": "8351a56c134aa6dd26a930d702cc3fd57f11ef90b17e55a8de960d5a73d46cfc",
+      "size": 1985016
+    }
+  ]
+}

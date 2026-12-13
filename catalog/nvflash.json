@@ -1,0 +1,13 @@
+{
+  "id": "nvflash",
+  "name": "NVIDIA NVFlash",
+  "category": "GPU",
+  "description": "Open the NVIDIA graphics firmware utility in a console.",
+  "website": "https://www.techpowerup.com/download/nvidia-nvflash/",
+  "format": "Manual",
+  "executables": [
+    "nvflash64.exe",
+    "nvflash.exe"
+  ],
+  "launch": "Console"
+}

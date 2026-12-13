@@ -1,0 +1,33 @@
+{
+  "id": "presentmon",
+  "name": "Intel PresentMon",
+  "category": "Monitor",
+  "description": "Measure frame times, latency and GPU performance.",
+  "website": "https://github.com/GameTechDev/PresentMon",
+  "format": "Installer",
+  "executables": [
+    "PresentMon.exe"
+  ],
+  "registryNames": [
+    "Intel(R) PresentMon",
+    "Intel PresentMon"
+  ],
+  "paths": [
+    "%ProgramFiles%\\Intel\\PresentMon\\PresentMonApplication\\PresentMon.exe"
+  ],
+  "winGetId": "Intel.PresentMon",
+  "feed": "github",
+  "hosts": [
+    "github.com",
+    "release-assets.githubusercontent.com"
+  ],
+  "releases": [
+    {
+      "version": "2.6.1",
+      "source": "GitHub",
+      "url": "https://github.com/GameTechDev/PresentMon/releases/download/v2.6.1/PresentMon-v2.6.1.msi",
+      "sha256": "8638d2331265f7e2637ff96e648bed2134cba79f80fa85e40d48371584c7ade6",
+      "size": 169701376
+    }
+  ]
+}

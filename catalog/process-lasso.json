@@ -1,0 +1,19 @@
+{
+  "id": "process-lasso",
+  "name": "Process Lasso",
+  "category": "CPU",
+  "description": "Manage CPU affinity and process priorities.",
+  "website": "https://bitsum.com/",
+  "format": "Installer",
+  "executables": [
+    "ProcessLasso.exe"
+  ],
+  "registryNames": [
+    "Process Lasso",
+    "Bitsum Process Lasso"
+  ],
+  "paths": [
+    "%ProgramFiles%\\Process Lasso\\ProcessLasso.exe"
+  ],
+  "winGetId": "BitSum.ProcessLasso"
+}

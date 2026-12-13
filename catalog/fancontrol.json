@@ -1,0 +1,34 @@
+{
+  "id": "fancontrol",
+  "name": "FanControl",
+  "category": "Config",
+  "description": "Create custom fan curves for CPU, GPU and case cooling.",
+  "website": "https://getfancontrol.com/",
+  "format": "Installer",
+  "executables": [
+    "FanControl.exe"
+  ],
+  "registryNames": [
+    "FanControl",
+    "Fan Control"
+  ],
+  "paths": [
+    "%ProgramFiles%\\FanControl\\FanControl.exe",
+    "%ProgramFiles(x86)%\\FanControl\\FanControl.exe"
+  ],
+  "winGetId": "Rem0o.FanControl",
+  "feed": "github",
+  "hosts": [
+    "github.com",
+    "release-assets.githubusercontent.com"
+  ],
+  "releases": [
+    {
+      "version": "288",
+      "source": "GitHub",
+      "url": "https://github.com/Rem0o/FanControl.Releases/releases/download/V288/FanControl_288_net_10_0_Installer.exe",
+      "sha256": "47c56a82ae57fcfa99c3f6847755e69e00902912071a4996cd98b0731a34174c",
+      "size": 22674616
+    }
+  ]
+}

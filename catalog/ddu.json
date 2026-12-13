@@ -1,0 +1,34 @@
+{
+  "id": "ddu",
+  "name": "Display Driver Uninstaller",
+  "category": "GPU",
+  "description": "Clean up graphics drivers and their remaining files.",
+  "website": "https://www.wagnardsoft.com/display-driver-uninstaller-ddu",
+  "format": "Installer",
+  "executables": [
+    "Display Driver Uninstaller.exe"
+  ],
+  "registryNames": [
+    "Display Driver Uninstaller",
+    "DDU"
+  ],
+  "paths": [
+    "%ProgramFiles%\\Display Driver Uninstaller\\Display Driver Uninstaller.exe",
+    "%ProgramFiles(x86)%\\Display Driver Uninstaller\\Display Driver Uninstaller.exe"
+  ],
+  "winGetId": "Wagnardsoft.DisplayDriverUninstaller",
+  "feed": "ddu",
+  "hosts": [
+    "download.wagnardsoft.com"
+  ],
+  "publisher": "Wagnardsoft",
+  "releases": [
+    {
+      "version": "18.1.6.3",
+      "source": "Publisher",
+      "url": "https://download.wagnardsoft.com/DDU/DDU%20v18.1.6.3_setup.exe",
+      "sha256": "3D53FCC3506F4B9A55204B0C7E98F0B0E7A67ABA113856B87AC6F4F631E481A6",
+      "size": 1851624
+    }
+  ]
+}

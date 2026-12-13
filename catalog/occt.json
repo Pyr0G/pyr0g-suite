@@ -1,0 +1,16 @@
+{
+  "id": "occt",
+  "name": "OCCT Personal",
+  "category": "Benchmark",
+  "description": "Test system stability and monitor hardware for personal use.",
+  "website": "https://www.ocbase.com/download",
+  "format": "PortableExe",
+  "executables": [
+    "OCCT.exe"
+  ],
+  "registryNames": [
+    "OCCT",
+    "OCCT Personal"
+  ],
+  "winGetId": "OCBase.OCCT.Personal"
+}

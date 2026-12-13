@@ -1,0 +1,35 @@
+{
+  "id": "wireshark",
+  "name": "Wireshark Portable",
+  "category": "Monitor",
+  "description": "Inspect network captures. Live capture requires Npcap.",
+  "website": "https://www.wireshark.org/download.html",
+  "format": "PortableApps",
+  "executables": [
+    "WiresharkPortable64.exe",
+    "WiresharkPortable.exe",
+    "Wireshark.exe"
+  ],
+  "registryNames": [
+    "Wireshark"
+  ],
+  "paths": [
+    "%ProgramFiles%\\Wireshark\\Wireshark.exe"
+  ],
+  "winGetId": "WiresharkFoundation.Wireshark",
+  "useWinGet": false,
+  "feed": "wireshark",
+  "hosts": [
+    "2.na.dl.wireshark.org"
+  ],
+  "publisher": "Wireshark Foundation",
+  "releases": [
+    {
+      "version": "5.0.0",
+      "source": "Publisher",
+      "url": "https://2.na.dl.wireshark.org/win64/all-versions/WiresharkPortable64_5.0.0.paf.exe",
+      "sha256": "2751B340BAB39EE0CF72720C7E08AE15D2E008E0FDC0B081975E323FEF7C7955",
+      "size": 81139720
+    }
+  ]
+}

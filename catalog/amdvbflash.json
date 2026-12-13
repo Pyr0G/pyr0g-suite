@@ -1,0 +1,14 @@
+{
+  "id": "amdvbflash",
+  "name": "AMDVBFlash",
+  "category": "GPU",
+  "description": "Open the AMD graphics firmware utility or its driver installer.",
+  "website": "https://www.techpowerup.com/download/ati-atiflash/",
+  "format": "Manual",
+  "executables": [
+    "amdvbflash.exe",
+    "amdvbflashWin.exe",
+    "AMDVBFlashDriverInstaller.exe"
+  ],
+  "launch": "Amd"
+}

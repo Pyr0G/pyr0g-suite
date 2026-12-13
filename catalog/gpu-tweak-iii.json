@@ -1,0 +1,21 @@
+{
+  "id": "gpu-tweak-iii",
+  "name": "ASUS GPU Tweak III",
+  "category": "XOC",
+  "description": "Adjust GPU tuning profiles and cooling settings.",
+  "website": "https://www.asus.com/campaign/GPU-Tweak-III/",
+  "format": "Installer",
+  "executables": [
+    "GPUTweakIII.exe"
+  ],
+  "registryNames": [
+    "ASUS GPU Tweak III",
+    "GPU Tweak III",
+    "GPU Tweak III Install"
+  ],
+  "paths": [
+    "%ProgramFiles(x86)%\\ASUS\\GPU Tweak III\\GPUTweakIII.exe",
+    "%ProgramFiles%\\ASUS\\GPU Tweak III\\GPUTweakIII.exe"
+  ],
+  "winGetId": "Asus.GpuTweak3.Stable"
+}

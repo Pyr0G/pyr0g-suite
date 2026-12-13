@@ -1,0 +1,34 @@
+{
+  "id": "revo-registry-cleaner",
+  "name": "Revo Registry Cleaner Free",
+  "category": "Config",
+  "description": "Inspect and back up Windows Registry entries.",
+  "website": "https://www.revouninstaller.com/rrc-start-freeware-download-portable/",
+  "format": "PortableZip",
+  "executables": [
+    "Revo Registry Cleaner.exe"
+  ],
+  "registryNames": [
+    "Revo Registry Cleaner",
+    "Revo Registry Cleaner Free"
+  ],
+  "paths": [
+    "%ProgramFiles%\\VS Revo Group\\Revo Registry Cleaner\\Revo Registry Cleaner.exe"
+  ],
+  "winGetId": "RevoUninstaller.RevoRegistryCleaner",
+  "useWinGet": false,
+  "feed": "revo-registry-cleaner",
+  "hosts": [
+    "revoregcleaner.b-cdn.net"
+  ],
+  "publisher": "VS REVO GROUP OOD",
+  "releases": [
+    {
+      "version": "2.2.8",
+      "source": "Publisher",
+      "url": "https://revoregcleaner.b-cdn.net/rrc228/RRC_FreePortable.zip",
+      "sha256": "81CC205134F433FC3F2E0817700C4B66A780BFAE42BB70C5DA70AF9ED79099AB",
+      "size": 124695400
+    }
+  ]
+}

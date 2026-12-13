@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../config/Brand.props" />
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19045.0</SupportedOSPlatformVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationIcon>../../config/Hub.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Hub.Tests" />
+    <AssemblyMetadata Include="Repository" Value="$(RepositoryUrl)" />
+    <ProjectReference Include="../Hub.Core/Hub.Core.csproj" />
+    <ProjectReference Include="../Hub.Install/Hub.Install.csproj" />
+    <ProjectReference Include="../Hub.Windows/Hub.Windows.csproj" />
+    <EmbeddedResource Include="../../config/catalog.pub" LogicalName="CatalogKey" />
+    <Resource Include="../../config/Mark.xaml" Link="Mark.xaml" />
+    <Content Include="../../catalog/*.json" Link="catalog/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

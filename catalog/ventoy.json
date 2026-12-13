@@ -1,0 +1,29 @@
+{
+  "id": "ventoy",
+  "name": "Ventoy",
+  "category": "Drive",
+  "description": "Create a USB drive that can boot multiple disk images.",
+  "website": "https://www.ventoy.net/en/download.html",
+  "format": "PortableZip",
+  "executables": [
+    "Ventoy2Disk.exe"
+  ],
+  "registryNames": [
+    "Ventoy"
+  ],
+  "winGetId": "Ventoy.Ventoy",
+  "feed": "github",
+  "hosts": [
+    "github.com",
+    "release-assets.githubusercontent.com"
+  ],
+  "releases": [
+    {
+      "version": "1.1.19",
+      "source": "GitHub",
+      "url": "https://github.com/ventoy/Ventoy/releases/download/v1.1.19/ventoy-1.1.19-windows.zip",
+      "sha256": "08c5b2ffabcb81da89eb24fc3607842cb58ada3ee67579f16682208aef685b00",
+      "size": 16644654
+    }
+  ]
+}

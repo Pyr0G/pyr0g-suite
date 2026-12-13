@@ -1,0 +1,30 @@
+{
+  "id": "oosu10",
+  "name": "O&O ShutUp10 Free",
+  "category": "Config",
+  "description": "Review and adjust Windows privacy settings.",
+  "website": "https://www.oo-software.com/en/download/current/ooshutup10",
+  "format": "PortableExe",
+  "executables": [
+    "OOSU10.exe"
+  ],
+  "registryNames": [
+    "O&O ShutUp10",
+    "O&O ShutUp10++"
+  ],
+  "winGetId": "OO-Software.ShutUp10",
+  "feed": "oosu10",
+  "hosts": [
+    "dl5.oo-software.com"
+  ],
+  "publisher": "O&O Software GmbH",
+  "releases": [
+    {
+      "version": "3.7.1143",
+      "source": "Publisher",
+      "url": "https://dl5.oo-software.com/files/ooshutup10/OOSU10.exe",
+      "sha256": "EA2790422AA81D62F22AE93E995C205D4D7A6AC9825877CF34AD4E65A8253ECE",
+      "size": 85788104
+    }
+  ]
+}

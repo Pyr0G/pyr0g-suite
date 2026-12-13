@@ -1,0 +1,20 @@
+{
+  "id": "winscp",
+  "name": "WinSCP",
+  "category": "Transfer",
+  "description": "Transfer and synchronize files over SFTP, SCP and FTP.",
+  "website": "https://winscp.net/eng/download.php",
+  "format": "Installer",
+  "executables": [
+    "WinSCP.exe"
+  ],
+  "registryNames": [
+    "WinSCP"
+  ],
+  "paths": [
+    "%ProgramFiles(x86)%\\WinSCP\\WinSCP.exe",
+    "%ProgramFiles%\\WinSCP\\WinSCP.exe",
+    "%LOCALAPPDATA%\\Programs\\WinSCP\\WinSCP.exe"
+  ],
+  "winGetId": "WinSCP.WinSCP"
+}

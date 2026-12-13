@@ -1,0 +1,16 @@
+{
+  "id": "furmark",
+  "name": "FurMark 2",
+  "category": "Benchmark",
+  "description": "Stress test your graphics card and compare benchmark scores.",
+  "website": "https://geeks3d.com/furmark/",
+  "format": "PortableZip",
+  "executables": [
+    "FurMark_GUI.exe"
+  ],
+  "registryNames": [
+    "Geeks3D FurMark 2",
+    "FurMark 2"
+  ],
+  "winGetId": "Geeks3D.FurMark.2"
+}

@@ -1,0 +1,14 @@
+# Private reference collection, including licensed software. Never package it.
+/Pyr0G Suite/
+/.tools/
+/artifacts/
+**/bin/
+**/obj/
+**/TestResults/
+.vs/
+*.user
+*.pfx
+*.key
+*.pem
+*.p12
+.env

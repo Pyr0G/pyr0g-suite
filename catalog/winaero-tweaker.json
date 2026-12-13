@@ -1,0 +1,19 @@
+{
+  "id": "winaero-tweaker",
+  "name": "Winaero Tweaker",
+  "category": "Config",
+  "description": "Customize Windows appearance and behavior.",
+  "website": "https://winaerotweaker.com/",
+  "format": "Installer",
+  "executables": [
+    "WinaeroTweaker.exe"
+  ],
+  "registryNames": [
+    "Winaero Tweaker"
+  ],
+  "paths": [
+    "%ProgramFiles%\\Winaero Tweaker\\WinaeroTweaker.exe",
+    "%ProgramFiles(x86)%\\Winaero Tweaker\\WinaeroTweaker.exe"
+  ],
+  "winGetId": "winaero.tweaker"
+}

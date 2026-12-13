@@ -1,0 +1,30 @@
+{
+  "id": "testdisk",
+  "name": "TestDisk",
+  "category": "Drive",
+  "description": "Inspect lost partitions and recover files in the console.",
+  "website": "https://www.cgsecurity.org/wiki/TestDisk_Download",
+  "format": "PortableZip",
+  "executables": [
+    "testdisk_win.exe"
+  ],
+  "registryNames": [
+    "TestDisk"
+  ],
+  "winGetId": "CGSecurity.TestDisk",
+  "launch": "Console",
+  "stableVersion": "7.2",
+  "feed": "testdisk",
+  "hosts": [
+    "www.cgsecurity.org"
+  ],
+  "releases": [
+    {
+      "version": "7.2",
+      "source": "Publisher",
+      "url": "https://www.cgsecurity.org/testdisk-7.2.win64.zip",
+      "sha256": "E97E203CE77B6B1A3A37D01BECCF069DC6C4632B579FFBB82AE739CDDA229F38",
+      "size": 27354549
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "islc",
+  "name": "Intelligent Standby List Cleaner",
+  "category": "Memory",
+  "description": "Monitor Windows standby memory and configure cleanup thresholds.",
+  "website": "https://www.wagnardsoft.com/",
+  "format": "Installer",
+  "executables": [
+    "Intelligent standby list cleaner ISLC.exe",
+    "ISLC.exe"
+  ],
+  "registryNames": [
+    "ISLC",
+    "Intelligent standby list cleaner"
+  ],
+  "paths": [
+    "%ProgramFiles%\\ISLC\\Intelligent standby list cleaner ISLC.exe",
+    "%ProgramFiles(x86)%\\ISLC\\Intelligent standby list cleaner ISLC.exe"
+  ],
+  "winGetId": "Wagnardsoft.ISLC"
+}

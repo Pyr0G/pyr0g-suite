@@ -1,0 +1,34 @@
+{
+  "id": "evga-precision-x1",
+  "name": "EVGA Precision X1",
+  "category": "Benchmark",
+  "description": "Monitor and tune supported EVGA graphics cards.",
+  "website": "https://www.evga.com/precisionx1/",
+  "format": "InstallerZip",
+  "executables": [
+    "PrecisionX_x64.exe"
+  ],
+  "registryNames": [
+    "EVGA Precision X1",
+    "EVGA PrecisionX1"
+  ],
+  "paths": [
+    "%ProgramFiles%\\EVGA\\Precision X1\\PrecisionX_x64.exe",
+    "%ProgramFiles(x86)%\\EVGA\\Precision X1\\PrecisionX_x64.exe"
+  ],
+  "installerFile": "EVGA Precision X1_1.3.7.0.exe",
+  "feed": "evga",
+  "hosts": [
+    "www.evga.com"
+  ],
+  "publisher": "EVGA Corp.",
+  "releases": [
+    {
+      "version": "1.3.7.0",
+      "source": "Publisher",
+      "url": "https://www.evga.com/filescdn/software/EVGA_Precision_X1_1.3.7.0.zip",
+      "sha256": "2BCC9F6390658925F4A4646EE70ECA636E7FE5C5977D8729A950C897843F5F1F",
+      "size": 88871874
+    }
+  ]
+}

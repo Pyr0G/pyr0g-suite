@@ -1,0 +1,20 @@
+{
+  "id": "gpu-z",
+  "name": "GPU-Z",
+  "category": "Monitor",
+  "description": "Inspect graphics card specifications and sensor readings.",
+  "website": "https://www.techpowerup.com/gpuz/",
+  "format": "Installer",
+  "executables": [
+    "GPU-Z.exe"
+  ],
+  "registryNames": [
+    "TechPowerUp GPU-Z",
+    "GPU-Z"
+  ],
+  "paths": [
+    "%ProgramFiles%\\GPU-Z\\GPU-Z.exe",
+    "%ProgramFiles(x86)%\\GPU-Z\\GPU-Z.exe"
+  ],
+  "winGetId": "TechPowerUp.GPU-Z"
+}

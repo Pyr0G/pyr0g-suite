@@ -1,0 +1,78 @@
+name: Windows application
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.x'
+      - name: Test installer with local fixtures
+        run: dotnet run --configuration Release --project src/Hub.Install.Tests
+      - name: Test Windows detection and package selection
+        run: dotnet run --configuration Release --project src/Hub.Windows/tests
+      - name: Test application logic
+        run: dotnet run --configuration Release --project tests/Hub.Tests
+      - name: Validate bundled catalog offline
+        run: dotnet run --configuration Release --project tools/Hub.Catalog -- self-test catalog
+      - name: Package the standalone launcher
+        shell: pwsh
+        run: |
+          if ($env:GITHUB_REF_TYPE -eq 'tag') {
+            ./packaging/Build.ps1 -Version $env:GITHUB_REF_NAME.Substring(1)
+          } else {
+            ./packaging/Build.ps1
+          }
+      - name: Smoke test setup on the disposable runner
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem -LiteralPath artifacts -File -Filter '*-Setup-x64.exe'
+          ./packaging/Test-Setup.ps1 -Setup $setup.FullName
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: windows-setup
+          path: |
+            artifacts/*-Setup-x64.exe
+            artifacts/*-Setup-x64.exe.sha256
+          if-no-files-found: error
+          compression-level: 0
+
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: windows-2025
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: windows-setup
+          path: artifacts
+      - name: Verify checksum and publish GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $setups = @(Get-ChildItem -LiteralPath artifacts -File -Filter '*-Setup-x64.exe')
+          if ($setups.Count -ne 1) { throw 'Expected one setup executable.' }
+          $setup = $setups[0]
+          $checksum = "$($setup.FullName).sha256"
+          $hash = (Get-FileHash -LiteralPath $setup.FullName -Algorithm SHA256).Hash
+          if ((Get-Content -Raw -LiteralPath $checksum).Trim() -ne "$hash  $($setup.Name)") {
+            throw 'The setup executable failed SHA-256 verification.'
+          }
+          gh release create $env:GITHUB_REF_NAME $setup.FullName $checksum --repo $env:GITHUB_REPOSITORY --verify-tag --generate-notes

@@ -1,0 +1,35 @@
+{
+  "id": "hwinfo",
+  "name": "HWiNFO64",
+  "category": "Monitor",
+  "description": "Monitor sensors and hardware specifications for personal use.",
+  "website": "https://www.hwinfo.com/download/",
+  "format": "PortableZip",
+  "executables": [
+    "HWiNFO64.exe"
+  ],
+  "registryNames": [
+    "HWiNFO64",
+    "HWiNFO",
+    "HWiNFO®"
+  ],
+  "paths": [
+    "%ProgramFiles%\\HWiNFO64\\HWiNFO64.exe"
+  ],
+  "winGetId": "REALiX.HWiNFO",
+  "useWinGet": false,
+  "feed": "hwinfo",
+  "hosts": [
+    "www.sac.sk"
+  ],
+  "publisher": "REALiX, s.r.o.",
+  "releases": [
+    {
+      "version": "8.60",
+      "source": "Publisher",
+      "url": "https://www.sac.sk/download/utildiag/hwi_860.zip",
+      "sha256": "0F7726EE30F6B040CC13AA9DE5A19619545A00DD7515FC17EBEA9F9F2996E83C",
+      "size": 20469541
+    }
+  ]
+}

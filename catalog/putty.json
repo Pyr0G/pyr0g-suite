@@ -1,0 +1,20 @@
+{
+  "id": "putty",
+  "name": "PuTTY",
+  "category": "Transfer",
+  "description": "Connect to remote systems using SSH and serial sessions.",
+  "website": "https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html",
+  "format": "Installer",
+  "executables": [
+    "putty.exe"
+  ],
+  "registryNames": [
+    "PuTTY release",
+    "PuTTY"
+  ],
+  "paths": [
+    "%ProgramFiles%\\PuTTY\\putty.exe",
+    "%ProgramFiles(x86)%\\PuTTY\\putty.exe"
+  ],
+  "winGetId": "PuTTY.PuTTY"
+}

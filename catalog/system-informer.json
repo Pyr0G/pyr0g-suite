@@ -1,0 +1,19 @@
+{
+  "id": "system-informer",
+  "name": "System Informer",
+  "category": "Debug",
+  "description": "Inspect running processes, services and resource use.",
+  "website": "https://systeminformer.sourceforge.io/",
+  "format": "Installer",
+  "executables": [
+    "SystemInformer.exe"
+  ],
+  "registryNames": [
+    "System Informer"
+  ],
+  "paths": [
+    "%ProgramFiles%\\SystemInformer\\SystemInformer.exe",
+    "%ProgramFiles%\\System Informer\\SystemInformer.exe"
+  ],
+  "winGetId": "WinsiderSS.SystemInformer"
+}

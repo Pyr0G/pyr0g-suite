@@ -1,0 +1,19 @@
+{
+  "id": "msi-afterburner",
+  "name": "MSI Afterburner",
+  "category": "XOC",
+  "description": "Adjust graphics card clocks, fan curves and power limits.",
+  "website": "https://www.msi.com/Landing/afterburner/graphics-cards",
+  "format": "Installer",
+  "executables": [
+    "MSIAfterburner.exe"
+  ],
+  "registryNames": [
+    "MSI Afterburner"
+  ],
+  "paths": [
+    "%ProgramFiles(x86)%\\MSI Afterburner\\MSIAfterburner.exe",
+    "%ProgramFiles%\\MSI Afterburner\\MSIAfterburner.exe"
+  ],
+  "winGetId": "Guru3D.Afterburner"
+}
