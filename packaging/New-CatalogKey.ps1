@@ -1,7 +1,7 @@
 # Requires PowerShell 7 on Windows. The private key never enters the checkout.
 # A fork should replace config/catalog.pub only when it intends to establish a new trust root.
 [CmdletBinding()]
-param([string] $KeyFolder = (Join-Path $env:LOCALAPPDATA 'Pyr0G-Suite-Publishing'))
+param([string] $KeyFolder = (Join-Path $env:LOCALAPPDATA 'Pyr0G-Toolkit-Publishing'))
 $ErrorActionPreference = 'Stop'
 if (!$IsWindows) { throw 'Use PowerShell 7 on Windows.' }
 $public = Join-Path $PSScriptRoot '../config/catalog.pub'

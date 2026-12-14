@@ -1,6 +1,7 @@
 using System.Text.Json;
 using Hub.Core;
 using Hub.CatalogTool;
+using Hub.Install;
 
 try
 {
@@ -25,7 +26,7 @@ try
                 MaxResponseContentBufferSize = 4 * 1024 * 1024,
                 Timeout = TimeSpan.FromSeconds(45)
             };
-            client.DefaultRequestHeaders.UserAgent.ParseAdd("UtilityHub-Catalog/1.0");
+            client.DefaultRequestHeaders.UserAgent.Add(PackageFile.UserAgent("-Catalog"));
             var definitions = CatalogTrust.LoadFolder(args[1]);
             if (args[0] == "check")
             {

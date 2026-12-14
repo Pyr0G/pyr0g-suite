@@ -87,6 +87,8 @@ internal static class Program
         var window = new MainWindow { DataContext = model, ShowInTaskbar = false, ShowActivated = false,
             WindowStartupLocation = WindowStartupLocation.Manual, Top = -4000, Left = -4000 };
         window.Show();
+        var metadata = System.Diagnostics.FileVersionInfo.GetVersionInfo(typeof(Brand).Assembly.Location);
+        Assert(window.Title == Brand.Name && metadata.FileDescription == Brand.Name, "Window and Windows file branding");
         if (args.Contains("--online")) await model.LoadAsync();
         else
         {

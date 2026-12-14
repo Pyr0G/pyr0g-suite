@@ -67,13 +67,13 @@ dotnet run -c Release --project tools/Hub.Catalog -- check catalog
 dotnet run -c Release --project tools/Hub.Catalog -- refresh catalog artifacts/candidate.json
 ```
 
-On fresh Windows 10 22H2 and Windows 11 x64 VMs, run `./packaging/Test-Setup.ps1 -Setup artifacts/Pyr0G-Suite-Setup-x64.exe` to install, start and uninstall the packaged application. Then test a normal interactive installation, skip setup, reopen setup, install one portable and one conventional program, verify their launch paths and check the offline state. Confirm that installing the launcher never installs a utility. The CI smoke test runs on a disposable Windows Server runner. The desktop OS checks are separate.
+On fresh Windows 10 22H2 and Windows 11 x64 VMs, run `./packaging/Test-Setup.ps1 -Setup artifacts/Pyr0G-Toolkit-Setup-x64.exe` to install, start and uninstall the packaged application. Then test a normal interactive installation, skip setup, reopen setup, install one portable and one conventional program, verify their launch paths and check the offline state. Confirm that installing the launcher never installs a utility. The CI smoke test runs on a disposable Windows Server runner. The desktop OS checks are separate.
 
 ## Catalog signing
 
 The app starts with bundled metadata and accepts only newer ECDSA-signed snapshots verified by `config/catalog.pub`. A failed refresh leaves the previous snapshot in place. WinGet queries run independently on each PC.
 
-The original signing key is protected with Windows DPAPI for the creating account in `%LOCALAPPDATA%\\Pyr0G-Suite-Publishing\\catalog.dpapi`. Keep an appropriate private backup. A new publisher or fork needs a new key pair and a new build. In a separate fork, remove the old public key deliberately, then run `./packaging/New-CatalogKey.ps1` on a Windows machine with an empty key folder. Commit only the new public key.
+The original signing key is protected with Windows DPAPI for the creating account in `%LOCALAPPDATA%\Pyr0G-Toolkit-Publishing\catalog.dpapi`. If your key is in a different folder, pass that folder to `Sign-Catalog.ps1` with `-KeyFolder`. Keep an appropriate private backup. A new publisher or fork needs a new key pair and a new build. In a separate fork, remove the old public key deliberately, then run `./packaging/New-CatalogKey.ps1` on a Windows machine with an empty key folder. Commit only the new public key.
 
 For local verification after a refresh, run `./packaging/Sign-Catalog.ps1 -Candidate artifacts/candidate.json`. This writes a verified `artifacts/catalog.json` without printing the private key.
 

@@ -348,7 +348,7 @@ public sealed class ShellViewModel : Observable
         if (choices.Length == 1 && choices[0] is { Installed: true } existing &&
             (existing.Linked || existing.Definition.Portable != existing.Local!.Managed))
         {
-            if (Platform.Confirm("This installation is managed outside the suite. Open its download page to update it in place?"))
+            if (Platform.Confirm($"This installation is managed outside {Brand.Name}. Open its download page to update it in place?"))
                 Platform.Website(existing.Definition);
             return;
         }

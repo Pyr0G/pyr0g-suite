@@ -5,7 +5,7 @@ param(
     [Parameter(ParameterSetName='Sign',Mandatory)][string]$Candidate,
     [Parameter(ParameterSetName='Sign')][string]$Output = 'artifacts/catalog.json',
     [Parameter(ParameterSetName='GitHub',Mandatory)][switch]$ConfigureGitHub,
-    [string]$KeyFolder = (Join-Path $env:LOCALAPPDATA 'Pyr0G-Suite-Publishing')
+    [string]$KeyFolder = (Join-Path $env:LOCALAPPDATA 'Pyr0G-Toolkit-Publishing')
 )
 $ErrorActionPreference = 'Stop'
 $root = (Resolve-Path "$PSScriptRoot/..").Path

@@ -1,3 +1,5 @@
+using System.Net.Http.Headers;
+using System.Reflection;
 using System.Security.Cryptography;
 using Hub.Core;
 
@@ -6,6 +8,15 @@ namespace Hub.Install;
 internal static class PackageFile
 {
     private const long MaxBytes = 2L * 1024 * 1024 * 1024;
+    private static readonly ProductInfoHeaderValue DownloadAgent = UserAgent();
+
+    internal static ProductInfoHeaderValue UserAgent(string suffix = "")
+    {
+        var assembly = typeof(PackageFile).Assembly;
+        var name = assembly.GetCustomAttribute<AssemblyProductAttribute>()!.Product.Replace(' ', '-');
+        return new(name + suffix, assembly.GetName().Version!.ToString(3));
+    }
+
     internal static readonly HttpClient Client = new(new HttpClientHandler
     {
         AllowAutoRedirect = false,
@@ -82,7 +93,7 @@ internal static class PackageFile
                     !tool.Hosts.Contains(url.IdnHost, StringComparer.OrdinalIgnoreCase))
                     throw new InvalidDataException("Download or redirect host is not approved for this program.");
                 using var request = new HttpRequestMessage(HttpMethod.Get, url);
-                request.Headers.UserAgent.ParseAdd("UtilityHub/1.0");
+                request.Headers.UserAgent.Add(DownloadAgent);
                 using var response = await client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead,
                     limit.Token).ConfigureAwait(false);
                 if ((int)response.StatusCode is 301 or 302 or 303 or 307 or 308)

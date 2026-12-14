@@ -1,14 +1,14 @@
-# Pyr0G Suite
+# Pyr0G Toolkit
 
 A Windows launcher for 31 utilities across 11 categories. Install the launcher once, choose what to download and keep using your existing programs.
 
-[![Download for Windows x64](https://img.shields.io/badge/Download-Windows%20x64-ff0046?style=for-the-badge)](https://github.com/Pyr0G/pyr0g-suite/releases/latest/download/Pyr0G-Suite-Setup-x64.exe)
+[![Download for Windows x64](https://img.shields.io/badge/Download-Windows%20x64-ff0046?style=for-the-badge)](https://github.com/Pyr0G/pyr0g-toolkit/releases/latest/download/Pyr0G-Toolkit-Setup-x64.exe)
 
 The button points to the latest published application release. Before the first release, use the [build instructions](#build-from-source).
 
 ## Get started
 
-1. Run `Pyr0G-Suite-Setup-x64.exe` on Windows 10 22H2 or Windows 11 x64. The installer contains the launcher and its .NET runtime. It installs no utilities.
+1. Run `Pyr0G-Toolkit-Setup-x64.exe` on Windows 10 22H2 or Windows 11 x64. The installer contains the launcher and its .NET runtime. It installs no utilities.
 2. Select individual programs or whole categories in **Quick installation**. Choose **Skip** to open the library immediately. You can reopen Quick installation from the sidebar.
 3. Use **Download** to install a utility or **Launch** to open it. Installers may request administrator permission, license acceptance or additional components.
 4. Search with **Ctrl+F**, filter by category and installation status, reverse alphabetical order or switch between list and grid.

@@ -1,8 +1,8 @@
 <Project>
   <PropertyGroup>
-    <Product>Pyr0G Suite</Product>
+    <Product>Pyr0G Toolkit</Product>
     <Company>Pyr0G</Company>
-    <RepositoryUrl>https://github.com/Pyr0G/pyr0g-suite</RepositoryUrl>
+    <RepositoryUrl>https://github.com/Pyr0G/pyr0g-toolkit</RepositoryUrl>
     <Version Condition="'$(Version)' == ''">0.1.0</Version>
   </PropertyGroup>
 </Project>

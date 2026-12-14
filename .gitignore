@@ -1,5 +1,6 @@
 # Private reference collection, including licensed software. Never package it.
-/Pyr0G Suite/
+# Match Pyr0G Toolkit and earlier folder names.
+/Pyr0G */
 /.tools/
 /artifacts/
 **/bin/
